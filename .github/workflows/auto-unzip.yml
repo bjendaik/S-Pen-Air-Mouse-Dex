@@ -1,0 +1,44 @@
+name: Auto Extract ZIP
+
+on:
+  push:
+    paths:
+      - 'upload.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          if [ -f upload.zip ]; then
+            mkdir -p "$RUNNER_TEMP/extracted"
+            unzip -o upload.zip -d "$RUNNER_TEMP/extracted"
+
+            rsync -av \
+              --exclude='.git' \
+              --exclude='.github' \
+              --exclude='upload.zip' \
+              "$RUNNER_TEMP/extracted/" ./
+
+            rm upload.zip
+          fi
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatically extract ZIP"
+            git push
+          fi
