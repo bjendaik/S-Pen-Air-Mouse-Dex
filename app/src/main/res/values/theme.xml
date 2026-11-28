@@ -1,0 +1,19 @@
+<resources>
+    <color name="page">#F2F6F4</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="stroke">#D8E4DF</color>
+    <color name="ink">#132C27</color>
+    <color name="muted">#405E56</color>
+    <color name="accent">#00695D</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_panel">#DCF4EA</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
